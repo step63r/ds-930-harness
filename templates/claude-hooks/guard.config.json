@@ -1,0 +1,54 @@
+{
+  "$comment": "guard.mjs の判定に使うプロジェクト固有の値。パターンは JavaScript の正規表現（大文字小文字を区別しない）、パスは glob（** / * / ?）。",
+  "productionPatterns": [
+    "\\bprod\\.",
+    "\\bproduction\\b",
+    "--context[= ]?\\S*prod",
+    "--profile[= ]?\\S*prod",
+    "[A-Za-z0-9-]+\\.prod\\.[A-Za-z0-9.-]+"
+  ],
+  "dangerousCommands": [
+    { "pattern": "\\bgit\\s+push\\b[^|;&]*(--force\\b|--force-with-lease\\b|\\s-f\\b|\\s\\+\\S)", "reason": "強制 push は履歴を破壊するため禁止されています" },
+    { "pattern": "\\b(curl|wget)\\b[^|;&]*\\|\\s*(sudo\\s+)?(ba|z|k)?sh\\b", "reason": "ダウンロードしたスクリプトを内容の確認なしに実行することは禁止されています" },
+    { "pattern": "\\b(iwr|invoke-webrequest|irm|invoke-restmethod)\\b[^|;&]*\\|\\s*(iex|invoke-expression)\\b", "reason": "ダウンロードしたスクリプトを内容の確認なしに実行することは禁止されています" },
+    { "pattern": "\\brm\\s+(-[a-z]*r[a-z]*f[a-z]*|-[a-z]*f[a-z]*r[a-z]*|--recursive\\s+--force|--force\\s+--recursive)\\s+(/|~|~/|\\*|\\.|\\./|\\$HOME|/\\*)(\\s|$)", "reason": "広い範囲を再帰的に削除するコマンドは禁止されています" },
+    { "pattern": "\\bgit\\s+(commit|push|merge)\\b[^|;&]*--no-verify\\b", "reason": "Git フック（検査）を回避する操作は禁止されています" },
+    { "pattern": "\\bchmod\\s+(-R\\s+)?777\\b", "reason": "全員に書込み権限を与える権限変更は禁止されています" },
+    { "pattern": "\\b(mkfs(\\.\\w+)?|diskpart)\\b|\\bdd\\b[^|;&]*\\bof=/dev/", "reason": "ディスクを書き換える操作は禁止されています" }
+  ],
+  "secretPathGlobs": [
+    ".env",
+    ".env.*",
+    "*.pem",
+    "*.key",
+    "*.p12",
+    "*.pfx",
+    "id_rsa*",
+    "id_ed25519*",
+    "id_ecdsa*",
+    ".git-credentials",
+    ".npmrc",
+    ".pypirc",
+    ".netrc",
+    "secrets/**",
+    "~/.ssh/**",
+    "~/.aws/**",
+    "~/.azure/**",
+    "~/.config/gcloud/**",
+    "~/.kube/**",
+    "~/.gnupg/**",
+    "~/.docker/config.json"
+  ],
+  "secretPathExceptions": [
+    ".env.example",
+    ".env.sample",
+    ".env.template"
+  ],
+  "protectedPathGlobs": [
+    ".claude/settings.json",
+    ".claude/hooks/**",
+    ".github/workflows/**"
+  ],
+  "$comment_protectedPathGlobs": "AI に変更させないパス。人間が期待結果を確定したテスト（例: tests/acceptance/**）もここに追加する。",
+  "restrictWritesToProject": true
+}

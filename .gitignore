@@ -1,0 +1,19 @@
+# 認証情報（AI に読ませない・コミットしない）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# 個人用の AI エージェント設定（チームの決まりは置かない）
+CLAUDE.local.md
+.claude/settings.local.json
+AGENTS.override.md
+
+# フックのローカル監査ログ（組織のログ基盤へ集約すること）
+.claude/logs/
+
+# 生成物
+sbom*.json
+node_modules/

@@ -1,0 +1,8 @@
+# コミット前にローカルでシークレットスキャンを行う（任意。pre-commit の導入は利用者が判断する）。
+# 導入: pip install pre-commit && pre-commit install
+# rev は例として置いた値で、最新かどうかは確認していない。導入時に最新のリリースへ更新し、更新内容を確認すること（pre-commit autoupdate）。
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks

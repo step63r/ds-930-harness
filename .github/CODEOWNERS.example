@@ -1,0 +1,10 @@
+# CODEOWNERS の例。ファイル名を CODEOWNERS に変え、@ 以下を実在するチーム・利用者に置き換えて使う。
+# ハーネス（AI への指示・権限・フック・CI）の変更は、必ず指定した担当者のレビューを経るようにする（DS-930 2.1.2-5）。
+# ブランチ保護で「Require review from Code Owners」を有効にしないと強制されない（docs/branch-protection.md）。
+
+/AGENTS.md                 [@組織/ハーネス管理チーム]
+/CLAUDE.md                 [@組織/ハーネス管理チーム]
+/GEMINI.md                 [@組織/ハーネス管理チーム]
+/.github/                  [@組織/ハーネス管理チーム]
+/.claude/                  [@組織/ハーネス管理チーム]
+/scripts/check-harness.mjs [@組織/ハーネス管理チーム]

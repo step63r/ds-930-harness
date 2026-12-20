@@ -1,0 +1,7 @@
+# Gemini CLI のツール（@ コマンド等）から除外するファイル
+.env
+.env.*
+*.pem
+*.key
+secrets/
+.claude/logs/

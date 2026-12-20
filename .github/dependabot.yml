@@ -1,0 +1,9 @@
+# GitHub Actions の SHA 固定を最新に保つ（SHA 固定で更新が止まるのを防ぐ）。
+# 言語の依存関係（npm・pip 等）は、導入先のプロジェクトに合わせて package-ecosystem を追加する。
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

@@ -1,0 +1,29 @@
+{
+  "$comment": "組織の管理者が配布する Claude Code の管理用設定の例（厳格版）。リポジトリに置いても効かない。配置先: macOS /Library/Application Support/ClaudeCode/managed-settings.json、Linux/WSL /etc/claude-code/managed-settings.json、Windows C:\\Program Files\\ClaudeCode\\managed-settings.json。利用者・プロジェクトの設定では緩められない最低限の基準とし、プロジェクト固有の許可は .claude/settings.json で追加する（DS-930 2.3.2 ④ の（イ）の考え方）。",
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.azure/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.kube/**)",
+      "Read(~/.gnupg/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyRead": ["~/.ssh", "~/.aws", "~/.azure", "~/.config/gcloud", "~/.kube", "~/.gnupg"]
+    }
+  },
+  "allowManagedMcpServersOnly": true,
+  "allowedMcpServers": [
+    { "serverName": "[承認済み MCP サーバー名]" }
+  ],
+  "cleanupPeriodDays": 90
+}
